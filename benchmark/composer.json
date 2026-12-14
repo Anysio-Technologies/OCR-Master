@@ -1,0 +1,17 @@
+{
+    "name": "anysio/ocr-benchmark",
+    "description": "Measures Claude models on files with known answers",
+    "type": "project",
+    "require": {
+        "anthropic-ai/sdk": "^1.20",
+        "guzzlehttp/guzzle": "^7",
+        "composer/ca-bundle": "^1.6",
+        "setasign/fpdi": "^2.6",
+        "setasign/fpdf": "^1.9"
+    },
+    "config": {
+        "allow-plugins": {
+            "php-http/discovery": false
+        }
+    }
+}
