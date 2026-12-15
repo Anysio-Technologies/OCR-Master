@@ -161,7 +161,11 @@ php -d memory_limit=1G benchmark/read.php ..\OCR-Samples\general-tuning     # an
   has now been seen, so the next exam needs new files.
 - Second exam file, a Public Bank receipt in another layout (`pbb-10`, "Money Sent"): Haiku again read all five right; code
   did not know "Money Sent" meant successful. Fixed (sent, paid, transferred, dihantar; "Received" stays unsure).
-- So far Haiku has misread nothing on 11 bank receipts; all three problems were in our code. Each bank words things its
+- Two Hong Leong Connect receipts (`hlb-exam`, 2026-12-15): an own-account transfer of RM0.01 and a McDonald's card
+  payment, so no rent transfer, no payee and no DuitNow reference. Haiku copied amount, date and status right; code
+  did not know the status 已扣款 (debited) meant successful. Fixed (已扣款, debited, didebit). A real Hong Leong exam
+  still needs a transfer to someone else.
+- So far Haiku has misread nothing on 13 bank receipts; all four problems were in our code. Each bank words things its
   own way, so check new banks' wording before trusting the success check.
 - Rent receipts in PMS are built on branch `feature/smart-scan-receipts` (2026-12-15): Record Payment shows the tenant's
   proof, fills date, method and reference, and checks amount against the balance, success, date, and a receipt sent
