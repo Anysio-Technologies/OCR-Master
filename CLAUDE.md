@@ -35,6 +35,13 @@ this file, this file wins.
     4. Lease stamping certificate.
     5. Deposit refund transfer.
     6. Contractor invoice on maintenance.
+  - The user and a colleague agreed (2026-12-15) to try places 1 to 4 next:
+    1. Rent receipts: fill in amount, payment date, method, reference and receipt number for the landlord's review,
+       and check the amount, that the transfer succeeded, and that the receipt was not used before.
+    2. Tenant IC or SSM certificate: fill in name, IC number, gender, nationality (passport number for foreigners),
+       or the company details.
+    3. Owner SSM certificate: company name, new and old SSM numbers, address.
+    4. LHDN stamp duty certificate: the Adjudication number.
 - PMS water meter import keeps Excel and CSV and adds uploading meter photos, one photo per meter. It reads the black
   digits (m³), the red digits (litres) and the meter's serial number. Meter photos are part of the paid add-on. The second
   customer has not yet decided whether to use it; Anysio will offer them a lower price to win them over.
@@ -67,6 +74,13 @@ this file, this file wins.
     - 2 would slip through: `10.jpg` is off by 0.1 m³ in the red litres, and `39.jpg`, a dark photo, reads 700.432
       instead of 711.432, 11 m³ too low.
   - So a person still has to confirm readings before bills go out. Show the photo beside each reading.
+- Built in PMS on branch `feature/smart-scan-meters` (2026-12-15), not merged to main.
+- After launch (decided 2026-12-15, not before): use customers' meter photos to measure and improve accuracy. Each
+  scan is linked to the reading a person saved, so every photo comes with a checked answer. First build a super admin
+  report per month: share of photo readings equal to the saved reading, unclear and wrong-meter counts, photos and
+  cost. Before using photos as an exam: customers' terms must allow it, photos stay on the server, a person spot-checks
+  the saved answers, and tuning and exam photos are kept apart (by month or meter). This improves the method (prompt,
+  cut-out, hints), not the model: the API does not learn from them.
 
 ## Still open (ask the user, then record the answers here)
 
