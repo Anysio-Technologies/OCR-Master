@@ -42,6 +42,8 @@ foreach ($read as $r) {
     <p class="low"><?= $h($r['problem']) ?></p>
     <?php } else { ?>
     <div><?= $h($a['doc_type'].' · '.implode(', ', $a['languages'])) ?> · 把握度 <span class="<?= $a['confidence'] ?>"><?= $a['confidence'] === 'low' ? '低' : '高' ?></span></div>
+    <?php if ($r['problems']) { ?><p class="low">程序检查：<?= $h(implode('；', $r['problems'])) ?></p><?php } ?>
+    <?php if ($r['dates']) { ?><p>日期：<?= $h(implode('；', array_map(fn ($d) => "{$d['printed']} → {$d['iso']}", $r['dates']))) ?></p><?php } ?>
     <pre><?= $h($a['full_text']) ?></pre>
     <table><?php foreach ($a['fields'] as $f) { ?><tr><td><?= $h($f['name']) ?></td><td><?= $h($f['value']) ?></td></tr><?php } ?></table>
     <?php if ($a['unclear_parts']) { ?><p>看不清：<?= $h(implode('；', $a['unclear_parts'])) ?></p><?php } ?>

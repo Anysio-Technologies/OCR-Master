@@ -55,18 +55,27 @@ php -d memory_limit=1G benchmark/read.php ..\OCR-Samples\general-tuning     # an
 - Exam on 2026-12-14, 40 printed receipts: Haiku 5.5 (effort medium) got shop 39, date 39, total 40, at RM0.004 a page
   and 6.5 s. The local GPU model in `..\Anysio-OCR` got 37, 37, 40. Receipts only.
 - Both exam mistakes said `confidence: high`, so confidence alone doesn't catch errors. Check values in code too.
-- Haiku copies a date like `24-01-16` correctly into full_text but can turn it into the wrong ISO date. Next: have it
-  return the date as printed and convert it in code (`iso_date`).
+- Haiku copies a date like `24-01-16` correctly into full_text but can turn it into the wrong ISO date. `read.php` already does
+  this (`checks.php`); `receipts.php` still asks for an ISO date, so changing it means running the exam again.
 
 `read.php` has no answers to score against: it makes `check.html`, each original beside what was read, for a person to mark.
 
-- `general-tuning` on 2026-12-15, 48 files (53 pages: bills, handwriting, Chinese, Malay forms, menus, PDFs): Haiku read all
-  of them, RM0.005 a page. Not marked yet, so no accuracy known.
-- Worst error seen: on tilted photos Haiku can put values beside the wrong label, one row off (`ms-police-report-1`,
-  `own-bill-coffee`: Total 0.00, Discount 17.80). It can also scramble table columns while saying `high`
-  (`own-bill-packing-list`).
-- Sonnet got those labels right on both, at RM0.08 to 0.12 a page (about 20 times Haiku), but misread the 19-digit order
-  number that Haiku had right. Where the two differ, a person checks.
+- `general-tuning` on 2026-12-15, 48 files (53 pages: bills, handwriting, Chinese, Malay forms, menus, PDFs), Haiku with the
+  first prompt: the user marked 43 right, 7 small mistakes, 3 big. Marks: `marks-2026-12-15.csv` in that run's folder.
+  Claude's own check found two more the user had passed (`own-bill-coffee`, `own-bill-packing-list`), and read
+  `en-handwritten-form-3` as 34 like Haiku, where the user says 84.
+- 9 of the 10 marked pages said `confidence: low`, as did 13 others. So `low` is worth a second look here.
+- The prompt was then changed for tilted labels, table columns and totals, RM0.0055 a page. It fixed the police report and the
+  missing Large prices on the menu. This run is not marked by a person, and these files shaped the prompt, so it is no
+  exam: that needs new photos.
+- Still wrong: `own-bill-coffee` puts values one row off (Total 0.00, Discount 17.80), also with the new prompt. Catch it in
+  code: the items add up to 17.80. Sonnet got its labels right at about 15 to 20 times the price, but misread the 19-digit
+  order number that Haiku had right. Where the two differ, a person checks.
+- `checks.php` (2026-12-15) checks every answer in code: totals must add up from some total, discounts and charges to
+  the amount due, and dates must be real. It converts dates to YYYY-MM-DD, day first. On the 53 pages it flagged only
+  `own-bill-coffee`, the one known wrong total, with no false alarms. Pages to read again or check: low confidence or a
+  failed check, 23 of 53 here.
+- Long numbers can change between runs (`zh-receipt-11`, `zh-receipt-12`), and messy Chinese handwriting stays weak.
 
 ## Rules
 
