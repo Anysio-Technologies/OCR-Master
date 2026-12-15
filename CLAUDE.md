@@ -156,6 +156,9 @@ php -d memory_limit=1G benchmark/read.php ..\OCR-Samples\general-tuning     # an
   DuitNow receipts print no status word, only a green tick and "DuitNow Status Code U000". The prompt now copies a status
   code when there is no status word, and code counts U000 as successful: then 9/9 on everything, RM0.004 a page. Tuned on
   these files, so no exam; all are one bank and all successful. Hub's reader still has the old prompt.
+- First exam file, an RHB PDF (`own-bank-transfers-exam`, 2026-12-15): Haiku read amount, date, status, reference and payee
+  right, but code could not turn "8:20PM Friday, 27 Nov 2026" into a date (the time came first). Fixed in code; the file
+  has now been seen, so the next exam needs new files.
 - Rent receipts in PMS are built on branch `feature/smart-scan-receipts` (2026-12-15): Record Payment shows the tenant's
   proof, fills date, method and reference, and checks amount against the balance, success, date, and a receipt sent
   before (same file or reference).
