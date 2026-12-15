@@ -151,6 +151,14 @@ php -d memory_limit=1G benchmark/read.php ..\OCR-Samples\general-tuning     # an
   (钱包参考号) was wrong on 5 of 11: it drops or adds a 0 in long runs of zeros, and 2 of those said `high`. Claude's typed
   answers had the same mistake until the zeros were counted by pixels. Match payments on amount, date, payee and the
   shorter transaction number, not on the wallet reference.
+- 9 of the user's own Public Bank transfer screenshots (`own-bank-transfers`, 2026-12-15, one pair is the same file), read
+  with PMS's receipt reader (copied from Hub): amount, date, reference and payee 9/9, but "successful" 1/9. Public Bank
+  DuitNow receipts print no status word, only a green tick and "DuitNow Status Code U000". The prompt now copies a status
+  code when there is no status word, and code counts U000 as successful: then 9/9 on everything, RM0.004 a page. Tuned on
+  these files, so no exam; all are one bank and all successful. Hub's reader still has the old prompt.
+- Rent receipts in PMS are built on branch `feature/smart-scan-receipts` (2026-12-15): Record Payment shows the tenant's
+  proof, fills date, method and reference, and checks amount against the balance, success, date, and a receipt sent
+  before (same file or reference).
 - Long numbers can change between runs (`zh-receipt-11`, `zh-receipt-12`), and messy Chinese handwriting stays weak.
 
 ## Rules
