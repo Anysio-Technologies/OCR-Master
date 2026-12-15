@@ -51,7 +51,8 @@ function dates_in(string $text): array
 function known_values(array $known, ?array $answer): array
 {
     $text = $answer ? $answer['full_text'].' '.implode(' ', array_column($answer['fields'], 'value')) : '';
-    $plain = fn ($t) => preg_replace('/[^\p{L}\p{N}]/u', '', mb_strtolower($t));
+    // O and 0, I and l and 1 look alike in many fonts, and the answers were typed by eye.
+    $plain = fn ($t) => strtr(preg_replace('/[^\p{L}\p{N}]/u', '', mb_strtolower($t)), 'oil', '011');
     $dates = array_map(fn ($d) => iso_date(preg_replace('/[年月,]/u', ' ', $d)), dates_in($text));
     preg_match_all('/\d{1,3}(?:,\d{3})+(?:\.\d{2})|\d+\.\d{2}/', $text, $m);
     $amounts = array_map(fn ($x) => (float) str_replace(',', '', $x), $m[0]);

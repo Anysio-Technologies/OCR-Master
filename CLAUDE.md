@@ -81,6 +81,11 @@ php -d memory_limit=1G benchmark/read.php ..\OCR-Samples\general-tuning     # an
   total and technician was read, RM0.003 a page. These are far neater than real ones (clean renders, tidy fonts), so they
   show the fields can be read, not how often real photos are. The exam had no pending payments, and the ticked status
   on slips was not scored. Status usually sat only in full_text, not in fields: a product needs fixed fields per type.
+- 11 real Touch 'n Go eWallet screenshots (`tng-exam`, the user's own, 2026-12-15), answers typed by Claude: amount,
+  date, status, payee and transaction number 11/11, at RM0.004 a page. The 37 to 45 character wallet reference
+  (钱包参考号) was wrong on 5 of 11: it drops or adds a 0 in long runs of zeros, and 2 of those said `high`. Claude's typed
+  answers had the same mistake until the zeros were counted by pixels. Match payments on amount, date, payee and the
+  shorter transaction number, not on the wallet reference.
 - Long numbers can change between runs (`zh-receipt-11`, `zh-receipt-12`), and messy Chinese handwriting stays weak.
 
 ## Rules
