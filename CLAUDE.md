@@ -16,18 +16,36 @@ this file, this file wins.
 - Host: Exabytes shared hosting. No Python, GPU or permanent worker, so every read goes through a queue run by cron
   (`queue:work --stop-when-empty`).
 - Stack: Laravel (PHP).
-- Separate from `..\Anysio-OCR`, which keeps water meters on its own local models. Don't read meters here.
+- All Anysio OCR uses this Claude API reader, water meters included (2026-12-15). The local water meter model in
+  `..\Anysio-OCR` is dropped.
 - PDFs are sent one page at a time.
+
+## Where it is used (decided 2026-12-15)
+
+- Part of Anysio products, not a standalone system.
+- Anysio Hub (`..\Anysio-Hub`, branch `feature/receipt-ocr`): "Smart Receipt" reads the receipts customers upload when
+  they pay their Anysio subscription. It is Anysio's own tool, always on when `ANTHROPIC_API_KEY` is set. Not sold.
+- Anysio PMS (`..\Anysio-PMS`): OCR is a paid add-on ("Smart Scan"). Each customer has a switch saying they subscribe:
+  - With it, they can use it.
+  - Without it, they can't, but the feature is still shown to them, so they know it exists and can buy it.
+  - Places, most used first:
+    1. Tenant rent receipts.
+    2. Tenant IC or SSM certificate.
+    3. Owner SSM certificate.
+    4. Lease stamping certificate.
+    5. Deposit refund transfer.
+    6. Contractor invoice on maintenance.
+- PMS water meter import keeps Excel and CSV and adds uploading meter photos. The second customer has not yet decided
+  whether to use it; reading meter photos is meant to win them over.
 
 ## Still open (ask the user, then record the answers here)
 
-- No customer has asked for OCR yet (2026-12-15): it is built ahead, so no one has said which documents or fields matter.
-  Keep it general and small until one does.
-
-- Which document types come first, and which fields each needs.
+- No customer has asked for receipt or document OCR yet (2026-12-15): it is built ahead. Keep it general and small until
+  one does.
+- Price of the PMS add-on and its monthly limit.
+- How meter photos are read: one photo per meter, or a sheet; which fields (meter number, reading).
 - Files per month.
 - Export to Excel or CSV.
-- A standalone system, or part of an Anysio product.
 - Exabytes limits: shortest cron interval, PHP execution time, PHP version.
 
 ## Reading rules (for the prompt)
