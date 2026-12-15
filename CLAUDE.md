@@ -57,6 +57,16 @@ this file, this file wins.
     catches. Two were wrong only in the red litres (0.14 m³) and would slip through.
   - Every photo said `confidence: low`, so confidence is useless here.
   - Serial numbers gain or lose a 0 in runs of zeros. Match them to the meter numbers PMS already has.
+- The cheaper first step: Haiku finds the window (`--find-model=claude-haiku-5-5`) and gets 20/31 on train at RM0.042,
+  about the same as Sonnet. Chosen for the exam.
+- Exam on 2026-12-15, 30 `set=exam` photos, run once:
+  - Reading right 20/30, serial number right 27/30, RM0.041 and 6.6 s a photo.
+  - Of the 10 wrong:
+    - 7 marked a digit `?`, so a person checks.
+    - 1 was 100 m³ off, which a last-month check catches.
+    - 2 would slip through: `10.jpg` is off by 0.1 m³ in the red litres, and `39.jpg`, a dark photo, reads 700.432
+      instead of 711.432, 11 m³ too low.
+  - So a person still has to confirm readings before bills go out. Show the photo beside each reading.
 
 ## Still open (ask the user, then record the answers here)
 
