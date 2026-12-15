@@ -40,6 +40,23 @@ this file, this file wins.
   customer has not yet decided whether to use it; Anysio will offer them a lower price to win them over.
 - Their real meter photos: `..\OCR-Samples\customer-meters` (62 photos, `answers.csv`). Tune only on `set=train`;
   `set=exam` is only for scoring. Many are taken upside down, some are dirty, dark or caught mid-turn.
+- Meter test (`benchmark/meters.php`, 2026-12-15, 31 `set=train` photos, so tuning, not an exam):
+
+  | Method | Reading right | Serial number right | Cost a photo |
+  | --- | --- | --- | --- |
+  | Haiku | 3/31 | 22/31 | RM0.002 |
+  | Sonnet | 12/31 | 26/31 | RM0.02 |
+  | Sonnet, told the wheel counts (`--digits`) | 19/31 | 26/31 | RM0.02 |
+  | Plus two steps (`--crop`) | 21/31 | 23/31 | RM0.056 |
+
+  - How `--crop` works: Sonnet finds the window, code cuts it out and enlarges it, and Sonnet reads it from two copies
+    sent together, one turned 180°.
+  - Asking the model to say which way is up failed: it found the window but often judged the turn wrong.
+  - Most errors were wrong wheel counts and upside-down photos.
+  - Of the 10 still wrong: 7 marked the digit `?`, so a person checks. One was 720 m³ off, which a last-month check
+    catches. Two were wrong only in the red litres (0.14 m³) and would slip through.
+  - Every photo said `confidence: low`, so confidence is useless here.
+  - Serial numbers gain or lose a 0 in runs of zeros. Match them to the meter numbers PMS already has.
 
 ## Still open (ask the user, then record the answers here)
 
