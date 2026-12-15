@@ -38,8 +38,8 @@ this file, this file wins.
   - The user and a colleague agreed (2026-12-15) to try places 1 to 4 next:
     1. Rent receipts: fill in amount, payment date, method, reference and receipt number for the landlord's review,
        and check the amount, that the transfer succeeded, and that the receipt was not used before.
-    2. Tenant IC or SSM certificate: fill in name, IC number, gender, nationality (passport number for foreigners),
-       or the company details.
+    2. Company tenant's SSM certificate: the company details. Tenant IC and passport are dropped (decided
+       2026-12-15): too few samples to test on, and it is important personal data, so people type it.
     3. Owner SSM certificate: company name, new and old SSM numbers, address.
     4. LHDN stamp duty certificate: the Adjudication number.
 - PMS water meter import keeps Excel and CSV and adds uploading meter photos, one photo per meter. It reads the black
