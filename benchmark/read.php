@@ -150,5 +150,28 @@ file_put_contents("$run/check.html", ob_get_clean());
 
 $again = array_filter($read, fn ($r) => $r['answer'] === null || $r['answer']['confidence'] === 'low' || $r['problems']);
 printf("\nTo read again or check: %d of %d pages (low confidence or a failed check)\n", count($again), count($read));
+if (is_file("$folder/answers.json")) {
+    $answers = json_decode(file_get_contents("$folder/answers.json"), true);
+    $tally = [];
+    echo "\nKnown answers, what was missed:\n";
+    foreach ($read as $r) {
+        $file = array_values(array_filter(array_keys($answers), fn ($f) => pathinfo($f, PATHINFO_FILENAME) === $r['id']))[0] ?? null;
+        if ($file === null) {
+            continue;
+        }
+        $got = known_values($answers[$file], $r['answer']);
+        foreach ($got as $name => $right) {
+            $tally[$name][] = $right;
+        }
+        $missed = array_keys(array_filter($got, fn ($right) => ! $right));
+        $flagged = $r['answer'] === null || $r['answer']['confidence'] === 'low' || $r['problems'];
+        if ($missed) {
+            printf("  %-24s %s (%s)\n", $r['id'], implode(', ', array_map(fn ($n) => "$n should be {$answers[$file][$n]}", $missed)), $flagged ? 'was flagged' : 'NOT flagged');
+        }
+    }
+    foreach ($tally as $name => $list) {
+        printf("%-12s %d/%d\n", $name, array_sum($list), count($list));
+    }
+}
 $rm = cost_rm($model, $read);
 printf("\n%d pages, RM %.2f, RM %.4f a page\nCheck the answers: %s\n", count($read), $rm, $rm / max(1, count($read)), realpath("$run/check.html"));

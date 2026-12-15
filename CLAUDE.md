@@ -75,6 +75,12 @@ php -d memory_limit=1G benchmark/read.php ..\OCR-Samples\general-tuning     # an
   the amount due, and dates must be real. It converts dates to YYYY-MM-DD, day first. On the 53 pages it flagged only
   `own-bill-coffee`, the one known wrong total, with no false alarms. Pages to read again or check: low confidence or a
   failed check, 23 of 53 here.
+- Made-up payment screenshots and maintenance slips (`benchmark/synthetic.php`, 2026-12-15, invented banks and people,
+  handwriting fonts, some made to look like phone photos). If a folder has `answers.json`, `read.php` scores it.
+  `synthetic-tuning` 8/8 and `synthetic-exam` 22/22: every amount, date, status, reference, payee, slip number, unit,
+  total and technician was read, RM0.003 a page. These are far neater than real ones (clean renders, tidy fonts), so they
+  show the fields can be read, not how often real photos are. The exam had no pending payments, and the ticked status
+  on slips was not scored. Status usually sat only in full_text, not in fields: a product needs fixed fields per type.
 - Long numbers can change between runs (`zh-receipt-11`, `zh-receipt-12`), and messy Chinese handwriting stays weak.
 
 ## Rules

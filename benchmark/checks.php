@@ -36,6 +36,37 @@ function kind(string $label): ?string
     return null;
 }
 
+/** Every date-like piece of a text, as printed. */
+function dates_in(string $text): array
+{
+    preg_match_all('~\d{1,4}[./-]\d{1,2}[./-]\d{2,4}|\d{1,2}\s+\p{L}+,?\s+\d{4}|\d{4}\s*年\s*\d{1,2}\s*月\s*\d{1,2}~u', $text, $found);
+
+    return $found[0];
+}
+
+/**
+ * For files with known answers: was each known value read? Amounts and dates are compared as values, the rest as text
+ * without spaces and punctuation, anywhere in the full text or the fields.
+ */
+function known_values(array $known, ?array $answer): array
+{
+    $text = $answer ? $answer['full_text'].' '.implode(' ', array_column($answer['fields'], 'value')) : '';
+    $plain = fn ($t) => preg_replace('/[^\p{L}\p{N}]/u', '', mb_strtolower($t));
+    $dates = array_map(fn ($d) => iso_date(preg_replace('/[年月,]/u', ' ', $d)), dates_in($text));
+    preg_match_all('/\d{1,3}(?:,\d{3})+(?:\.\d{2})|\d+\.\d{2}/', $text, $m);
+    $amounts = array_map(fn ($x) => (float) str_replace(',', '', $x), $m[0]);
+    $result = [];
+    foreach ($known as $name => $value) {
+        $result[$name] = match (true) {
+            $name === 'date' => in_array($value, $dates, true),
+            in_array($name, ['amount', 'total'], true) => in_array((float) str_replace(',', '', $value), $amounts, true),
+            default => str_contains($plain($text), $plain($value)),
+        };
+    }
+
+    return $result;
+}
+
 /** Can some total, with some of the discounts taken off and some of the charges added, give $final? */
 function adds_up(array $totals, array $less, array $add, float $final): bool
 {
@@ -70,8 +101,7 @@ function check(array $answer): array
 
     foreach ($answer['fields'] as ['name' => $name, 'value' => $value]) {
         if (preg_match('/date|tarikh|日期|时间|時間|time|tempoh|period/iu', $name)) {
-            preg_match_all('~\d{1,4}[./-]\d{1,2}[./-]\d{2,4}|\d{1,2}\s+\p{L}+\s+\d{4}|\d{4}\s*年\s*\d{1,2}\s*月\s*\d{1,2}~u', $value, $found);
-            foreach ($found[0] as $printed) {
+            foreach (dates_in($value) as $printed) {
                 $iso = iso_date(preg_replace('/[年月]/u', '-', $printed));
                 if ($iso === null) {
                     $problems[] = "$name: \"$printed\" is not a real date";
