@@ -159,6 +159,10 @@ php -d memory_limit=1G benchmark/read.php ..\OCR-Samples\general-tuning     # an
 - First exam file, an RHB PDF (`own-bank-transfers-exam`, 2026-12-15): Haiku read amount, date, status, reference and payee
   right, but code could not turn "8:20PM Friday, 27 Nov 2026" into a date (the time came first). Fixed in code; the file
   has now been seen, so the next exam needs new files.
+- Second exam file, a Public Bank receipt in another layout (`pbb-10`, "Money Sent"): Haiku again read all five right; code
+  did not know "Money Sent" meant successful. Fixed (sent, paid, transferred, dihantar; "Received" stays unsure).
+- So far Haiku has misread nothing on 11 bank receipts; all three problems were in our code. Each bank words things its
+  own way, so check new banks' wording before trusting the success check.
 - Rent receipts in PMS are built on branch `feature/smart-scan-receipts` (2026-12-15): Record Payment shows the tenant's
   proof, fills date, method and reference, and checks amount against the balance, success, date, and a receipt sent
   before (same file or reference).
