@@ -35,15 +35,18 @@ this file, this file wins.
     4. Lease stamping certificate.
     5. Deposit refund transfer.
     6. Contractor invoice on maintenance.
-- PMS water meter import keeps Excel and CSV and adds uploading meter photos. The second customer has not yet decided
-  whether to use it; reading meter photos is meant to win them over.
+- PMS water meter import keeps Excel and CSV and adds uploading meter photos, one photo per meter. It reads the black
+  digits (m³), the red digits (litres) and the meter's serial number. Meter photos are part of the paid add-on. The second
+  customer has not yet decided whether to use it; Anysio will offer them a lower price to win them over.
+- Their real meter photos: `..\OCR-Samples\customer-meters` (62 photos, `answers.csv`). Tune only on `set=train`;
+  `set=exam` is only for scoring. Many are taken upside down, some are dirty, dark or caught mid-turn.
 
 ## Still open (ask the user, then record the answers here)
 
 - No customer has asked for receipt or document OCR yet (2026-12-15): it is built ahead. Keep it general and small until
   one does.
-- Price of the PMS add-on and its monthly limit.
-- How meter photos are read: one photo per meter, or a sheet; which fields (meter number, reading).
+- Price of the PMS add-on and its monthly limit. The user is unsure. Decide once the meter accuracy and cost are measured
+  and the PMS subscription price is known.
 - Files per month.
 - Export to Excel or CSV.
 - Exabytes limits: shortest cron interval, PHP execution time, PHP version.
