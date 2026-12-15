@@ -21,6 +21,9 @@ this file, this file wins.
 
 ## Still open (ask the user, then record the answers here)
 
+- No customer has asked for OCR yet (2026-12-15): it is built ahead, so no one has said which documents or fields matter.
+  Keep it general and small until one does.
+
 - Which document types come first, and which fields each needs.
 - Files per month.
 - Export to Excel or CSV.
