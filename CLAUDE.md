@@ -173,6 +173,19 @@ php -d memory_limit=1G benchmark/read.php ..\OCR-Samples\general-tuning     # an
 - Rent receipts in PMS are built on branch `feature/smart-scan-receipts` (2026-12-15): Record Payment shows the tenant's
   proof, fills date, method and reference, and checks amount against the balance, success, date, and a receipt sent
   before (same file or reference).
+- Rent receipt exam (`rent-receipts-exam`, 2026-12-16, 9 real receipts the user uploaded, run once with PMS's reader):
+  Maybank, Public Bank x2, RHB company banking x2, Ryt Bank, Touch 'n Go transfer, Touch 'n Go DuitNow QR to a
+  merchant, and a failed page; three are phone photos of a screen.
+  - Haiku: amount, date, reference and payee 9/9, "successful" 4/9, RM0.0025 and 2.7 s a file. Photos of a screen made
+    no difference.
+  - Sonnet re-read the 5 wrong and the 1 `low`: the same answers at RM0.044 a file, so it did not help here.
+  - All 5 misses were left unsure, none was called paid: code did not know 已付 or "Activity Denied", and the Ryt and
+    RHB "Transaction Log Inquiry" receipts print no status word. Again nothing was misread; the problems were in our code.
+  - Fixed in PMS (2026-12-16): 已付 counts as paid and "denied" as failed (then 6/9), and a receipt with only a wallet
+    reference is checked for reuse by it and filled as e-Wallet. Receipts with no status word stay unsure for a person.
+  - Waiting for new receipts (the user has none now, and these 9 have been seen): a field that marks a merchant payment
+    (DuitNow QR), and telling the prompt that `bank` is the bank that made the receipt (Haiku wrote the beneficiary
+    bank, MAYBANK, on both RHB logs). Both change the prompt, so they need a fresh exam.
 - Long numbers can change between runs (`zh-receipt-11`, `zh-receipt-12`), and messy Chinese handwriting stays weak.
 
 ## Rules
