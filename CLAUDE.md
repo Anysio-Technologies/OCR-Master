@@ -42,6 +42,9 @@ this file, this file wins.
        2026-12-15): too few samples to test on, and it is important personal data, so people type it.
     3. Owner SSM certificate: company name, new and old SSM numbers, address.
     4. LHDN stamp duty certificate: the Adjudication number.
+  - Places 2 to 4 (SSM and LHDN) are on hold (decided 2026-12-16). No customer asked for them; they were listed only
+    because PMS already has an upload with fields typed by hand. They are filled once per company or lease, so they
+    save little, and there are no real samples to test on. Ship rent receipts and meters first.
 - PMS water meter import keeps Excel and CSV and adds uploading meter photos, one photo per meter. It reads the black
   digits (m³), the red digits (litres) and the meter's serial number. Meter photos are part of the paid add-on. The second
   customer has not yet decided whether to use it; Anysio will offer them a lower price to win them over.
